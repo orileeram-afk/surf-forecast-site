@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>מצב מקורות · קיסריה</title>
+  <link rel="alternate" id="alt-lang" hreflang="en" href="health.html">
+  <script>
+    // night mode before first paint (no white flash): saved choice, else the device setting
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      // remembered language: jump to the other version if this is not the chosen one
+      var l = localStorage.getItem("lang");
+      if (l && l !== document.documentElement.lang) location.replace(document.getElementById("alt-lang").href);
+    })();
+  </script>
+  <link rel="stylesheet" href="static/style.css?v=11a83d6aea">
+  <!-- installable as an app on the home screen (Android + iPhone); relative paths work on the server and on GitHub Pages -->
+  <link rel="manifest" href="static/manifest-he.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="static/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="static/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b2530">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="התחזית של אורי">
+  <script>
+    // offline support: the app shell and the last forecast stay readable without signal (beach!)
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  </script>
+</head>
+<body>
+
+
+  <header class="top">
+    <div class="brand">גלישה ווינג</div>
+    <nav><span class="hlinks">
+        <a class="hlink hl-cam" href="https://gosurf.co.il/cameras/maagan-michael" target="_blank" rel="noopener"
+           title="מעגן מיכאל · נפתח ב-gosurf.co.il">מצלמת מעגן מיכאל</a>
+        <a class="hlink hl-wam" href="https://isramar.ocean.org.il/isramar2009/wave_model/default.aspx?model=wam" target="_blank" rel="noopener"
+           title="מודל WAM · נפתח ב-isramar.ocean.org.il">מפת גלים</a>
+        <a class="hlink hl-buoy" href="https://med-lter.haifa.ac.il/sdot-yam-float-overview/" target="_blank" rel="noopener"
+           title="גלים ורוח שנמדדו · נפתח באתר אוניברסיטת חיפה">מצוף</a>
+      </span>
+      <a href="index-he.html" class="">תחזית</a>
+      <a href="live-he.html" class="">תחנות</a>
+      <a href="health-he.html" class="on">מצב מקורות</a>
+      <span class="hbtns"><a class="hbtn lang-btn" href="health.html" id="lang-switch" data-lang="en" hreflang="en"
+           title="Switch to English"><svg class="flag" viewBox="0 0 20 20" aria-hidden="true"><clipPath id="fc-us"><circle cx="10" cy="10" r="10"/></clipPath>
+            <g clip-path="url(#fc-us)"><rect width="20" height="20" fill="#fff"/><rect y="0.00" width="20" height="1.54" fill="#b22234"/><rect y="3.08" width="20" height="1.54" fill="#b22234"/><rect y="6.15" width="20" height="1.54" fill="#b22234"/><rect y="9.23" width="20" height="1.54" fill="#b22234"/><rect y="12.31" width="20" height="1.54" fill="#b22234"/><rect y="15.38" width="20" height="1.54" fill="#b22234"/><rect y="18.46" width="20" height="1.54" fill="#b22234"/><rect width="10" height="10.77" fill="#3c3b6e"/><circle cx="2.5" cy="2.5" r=".7" fill="#fff"/><circle cx="5" cy="2.5" r=".7" fill="#fff"/><circle cx="7.5" cy="2.5" r=".7" fill="#fff"/><circle cx="3.75" cy="5.4" r=".7" fill="#fff"/><circle cx="6.25" cy="5.4" r=".7" fill="#fff"/><circle cx="2.5" cy="8.2" r=".7" fill="#fff"/><circle cx="5" cy="8.2" r=".7" fill="#fff"/><circle cx="7.5" cy="8.2" r=".7" fill="#fff"/></g><circle cx="10" cy="10" r="9.6" fill="none" stroke="rgba(0,0,0,.15)" stroke-width=".8"/></svg><span>English</span></a>
+        <button type="button" class="hbtn" id="theme-toggle" title="כהה / בהיר"
+                aria-label="כהה / בהיר"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 13.8A6.5 6.5 0 0 1 7.2 4.1a6.5 6.5 0 1 0 8.7 8.7 6.4 6.4 0 0 1-2.4 1z"/></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><g stroke-width="1.7" stroke-linecap="round"><path d="M10 1.8v2.3M10 15.9v2.3M1.8 10h2.3M15.9 10h2.3M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6"/></g></svg></button>
+      </span>
+    </nav>
+  </header>
+  <main>
+<h2>מצב מקורות <span class="badge ok">תקין</span></h2>
+<div class="table-wrap">
+<table class="simple">
+  <tr><th>מקור</th><th>מצב</th><th>תדירות</th><th>הצלחה אחרונה</th>
+    <th>ניסיון אחרון</th><th>24 ש׳</th><th>הערה / שגיאה אחרונה</th></tr>
+  
+  <tr>
+    <td dir="ltr">ecmwf_open_meteo</td>
+    <td><span class="badge ok">תקין</span></td>
+    <td>120 דק׳</td>
+    <td class="small" dir="ltr">2026-12-05T19:55:46+00:00</td>
+    <td class="small" dir="ltr">2026-12-05T19:55:46+00:00</td>
+    <td class="small">2 ריצות, 0 נכשלו</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">gfs_open_meteo</td>
+    <td><span class="badge ok">תקין</span></td>
+    <td>180 דק׳</td>
+    <td class="small" dir="ltr">2026-12-05T20:56:06+00:00</td>
+    <td class="small" dir="ltr">2026-12-05T20:56:06+00:00</td>
+    <td class="small">2 ריצות, 0 נכשלו</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">windguru_wrf</td>
+    <td><span class="badge ok">תקין</span></td>
+    <td>120 דק׳</td>
+    <td class="small" dir="ltr">2026-12-05T19:56:36+00:00</td>
+    <td class="small" dir="ltr">2026-12-05T19:56:26+00:00</td>
+    <td class="small">2 ריצות, 0 נכשלו</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">isramar_wam</td>
+    <td><span class="badge ok">תקין</span></td>
+    <td>120 דק׳</td>
+    <td class="small" dir="ltr">2026-12-05T19:56:46+00:00</td>
+    <td class="small" dir="ltr">2026-12-05T19:56:46+00:00</td>
+    <td class="small">2 ריצות, 0 נכשלו</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">open_meteo_marine</td>
+    <td><span class="badge ok">תקין</span></td>
+    <td>120 דק׳</td>
+    <td class="small" dir="ltr">2026-12-05T19:57:06+00:00</td>
+    <td class="small" dir="ltr">2026-12-05T19:57:06+00:00</td>
+    <td class="small">2 ריצות, 0 נכשלו</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">haifa_buoy</td>
+    <td><span class="badge disabled">כבוי</span></td>
+    <td></td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small"></td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">windguru_stations</td>
+    <td><span class="badge ok">תקין</span></td>
+    <td>10 דק׳</td>
+    <td class="small" dir="ltr">2026-12-05T21:41:11+00:00</td>
+    <td class="small" dir="ltr">2026-12-05T21:40:58+00:00</td>
+    <td class="small">23 ריצות, 0 נכשלו</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">surfline</td>
+    <td><span class="badge disabled">כבוי</span></td>
+    <td></td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small"></td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+</table>
+</div>
+<p class="muted small">השעות ב-UTC. ‏&#34;באיחור&#34; = אין הצלחה במשך פי 2.5 מהתדירות (האם ה-Scheduler רץ?).</p>
+</main>
+  <footer class="muted">
+    רוח: Windguru WRF · ECMWF / Open-Meteo (CC-BY 4.0) · גלים: ISRAMAR (IOLR), Open-Meteo Marine (CC-BY 4.0)
+    · תחנות: Windguru, Univ. of Haifa · פרטי, לא מסחרי · v0.1.0
+  <div>עודכן 2026-12-05 21:43 UTC</div></footer>
+  <script src="static/app.js?v=11a83d6aea"></script>
+</body>
+</html>

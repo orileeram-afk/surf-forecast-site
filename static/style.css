@@ -1,0 +1,543 @@
+/* Surf Forecast - Windguru-style table structure, Surfline-style wave cells. Mobile first. */
+:root {
+  --ink: #1d2733;
+  --muted: #7a8794;
+  --line: #e3e8ee;
+  --soft: #f4f6f8;
+  --night: #f1f3f7;
+  --dayalt: #e4e8ed;      /* alternating day header, Windguru style */
+  --daydiv: #1d2733;      /* black divider between days */
+  --accent: #0b7285;
+  --now: #ff7a00;
+  --good: #2b8a3e;
+  --bad: #e03131;
+  --lbl-w: 112px;
+  --bg: #ffffff;          /* page and sticky cells */
+  --card: #ffffff;
+  --gridline: #f1f3f5;
+  color-scheme: light;
+}
+/* night mode (toggle in the header, remembered per device; default follows the device setting) */
+:root[data-theme="dark"] {
+  --ink: #e3e8ee;
+  --muted: #8d99a6;
+  --line: #2b3540;
+  --soft: #1b232c;
+  --night: #141a21;
+  --dayalt: #2d3945;      /* alternating day header: visible separation between days on dark (like the light one) */
+  --daydiv: #8d99a6;      /* light divider between days on dark */
+  --accent: #3bc9db;
+  --good: #69db7c;
+  --bad: #ff6b6b;
+  --bg: #0f1419;
+  --card: #161d24;
+  --gridline: #1f2831;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); background: var(--bg);
+  font: 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+main { padding: 10px 12px 24px; max-width: 100%; }
+h2 { margin: 6px 0 12px; font-size: 20px; }
+h3 { margin: 20px 0 8px; font-size: 15px; }
+
+/* header */
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--bg);   /* scrolls away with the page (owner) */
+}
+.brand { font-weight: 700; font-size: 16px; }
+nav { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px; }
+nav a { text-decoration: none; color: var(--muted); font-weight: 600; }
+nav a.on { color: var(--ink); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+footer { padding: 16px 12px 28px; font-size: 11px; border-top: 1px solid var(--line); }
+
+/* live strip */
+.live-strip { display: flex; flex-wrap: wrap; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; }
+.live-card {
+  flex: 0 0 auto; min-width: 128px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px;
+  text-decoration: none; color: var(--ink); background: var(--card);
+}
+.live-card.warn { background: #fff4e6; border-color: #ffd8a8; color: #d9480f; display: flex; align-items: center; }
+.live-name { font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.live-val { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+.kn { display: inline-block; min-width: 30px; text-align: center; font-weight: 700; font-size: 16px; border-radius: 6px; padding: 1px 5px; }
+.gust { color: var(--muted); font-size: 12px; }
+.gust b { color: var(--ink); font-size: 14px; }
+
+/* live graphs (official Windguru widgets) */
+details.live-graphs { margin: 4px 0 10px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+details.live-graphs > summary { cursor: pointer; font-weight: 700; font-size: 13px; padding: 2px 0; }
+details.live-graphs .widgets { margin-top: 8px; }
+.wg-tabs { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; }
+.wg-tab {
+  flex: 0 0 auto; padding: 4px 12px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--card); color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.wg-tab.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.widgets.tabbed .widget { display: none; }
+.widgets.tabbed .widget.on { display: block; }
+
+/* toolbar */
+.toolbar { display: flex; justify-content: center; align-items: center; margin: 12px 0; font-size: 13px; }
+/* "More models" row between the Wind and Waves sections (owner, 2026-12-01) */
+.fc tr.more-row > th.lbl { border: 0 !important; box-shadow: none !important; background: var(--bg); padding: 4px 8px; text-align: start; }
+.fc tr.more-row > td { border: 0 !important; box-shadow: none !important; background: var(--bg); }
+/* small, bold accent "More models" toggle, flush with the model labels (owner, 2026-12-01) */
+.more-btn {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 6px;
+  border: 1px solid var(--accent); background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.more-btn:hover { filter: brightness(1.08); }
+.more-btn.on { background: var(--bg); color: var(--accent); }
+.more-btn .mb-plus { font-size: 13px; font-weight: 800; line-height: 1; }
+.days a { margin-inline-start: 6px; padding: 2px 8px; border-radius: 12px; text-decoration: none; color: var(--muted); border: 1px solid var(--line); }
+.days a.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* comparison table */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; }
+table.fc { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.fc th, .fc td { padding: 0; text-align: center; white-space: nowrap; }
+.fc td { min-width: 34px; height: 26px; font-size: 13px; border-bottom: 1px solid var(--bg); }
+.fc th.lbl {
+  position: sticky; inset-inline-start: 0; z-index: 5; background: var(--bg); text-align: start; padding: 0 8px;
+  min-width: var(--lbl-w); max-width: var(--lbl-w); font-weight: 600; font-size: 12px;
+  border-inline-end: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis;
+}
+.fc .src { color: var(--muted); font-weight: 500; font-size: 11px; }
+.fc thead th { background: var(--bg); position: sticky; top: 0; z-index: 4; }
+.fc thead th.lbl { z-index: 6; }
+.fc thead th.dayalt { background: var(--dayalt); }
+.hours-row th { font-size: 11px; line-height: 1.25; color: var(--muted); padding: 4px 0 5px; border-bottom: 1px solid var(--line); }
+.hours-row th > span { display: block; }
+.hours-row .h-wd { font-weight: 700; color: var(--ink); }
+.hours-row .h-hr { font-weight: 700; color: var(--ink); font-size: 12px; }
+.hours-row th.now .h-wd, .hours-row th.now .h-hr { color: #fff; }
+/* no night-hours shading: the whole table has one background (owner, 2026-11-28); cells keep the "night" class */
+.fc .daystart { border-inline-start: 2px solid var(--daydiv); }
+/* notes in section/model heading rows: overflow across the row without widening the first column */
+.sec-title td, tr.model-head td { position: relative; height: 24px; }
+.fc td .ovf { position: absolute; inset-inline-start: 6px; top: 50%; transform: translateY(-50%); z-index: 1; white-space: nowrap; pointer-events: none; }
+.sec-title td, tr.model-head td { text-align: start; }
+.hours-row th.now { color: #fff; background: var(--now); border-radius: 6px 6px 0 0; font-weight: 700; }
+.fc td.now { box-shadow: inset 2px 0 0 var(--now), inset -2px 0 0 var(--now); }
+.sec-title th, .sec-title td { background: var(--soft); text-align: start; padding: 6px 0; font-size: 12px; }
+.sec-title th { padding-inline-start: 8px; }
+.sec-title th { font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--accent); }
+tr.gstart td, tr.gstart th { border-top: 1px solid var(--line); }
+tr.extra { display: none; }
+body.show-extra tr.extra { display: table-row; }
+tr.model-head.extra th.lbl { color: var(--muted); }
+tr.extra th.lbl { color: var(--muted); }
+/* Blend follows the "More models" toggle: base blend (WRF + ECMWF) or the blend of all models on screen */
+body.show-extra tr.blend-base { display: none; }
+tr.model-head.blend-all th.lbl { color: var(--ink); }
+/* the blend is the first block under WIND: no divider under the title, whichever version is visible */
+body:not(.show-extra) tr.model-head.blend-base > * { border-top: none; }
+
+.row-speed td { font-weight: 600; }
+.fc td.dark { color: #fff; }
+/* model blocks: heading + small wind / gust / dir rows */
+/* horizontal divider between model blocks and between sections */
+tr.model-head th, tr.model-head td { border-top: 2px solid var(--daydiv); padding-top: 6px; padding-bottom: 2px; }
+.sec-title th, .sec-title td { border-top: 2px solid var(--daydiv); }
+/* no line between a section title (WIND / WAVES / WEATHER) and its first row */
+.fc tr.sec-title + tr > th, .fc tr.sec-title + tr > td { border-top: none; }
+tr.model-head th.lbl { font-size: 12px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+
+tr.sub th.lbl { padding-inline-start: 18px; font-weight: 500; font-size: 11px; color: var(--muted); }
+tr.row-gust td { font-size: 12px; font-weight: 500; height: 22px; }
+tr.row-dir td { height: 22px; }
+.arrow { width: 18px; height: 18px; vertical-align: middle; fill: var(--ink); }
+
+/* wing rating */
+.row-rating td { font-size: 11px; font-weight: 800; color: #fff; }
+td.rate-fair { background: #d3f9d8; color: var(--good); }
+td.rate-good { background: #69db7c; }
+td.rate-very_good { background: #2f9e44; }
+td.rate-excellent { background: #1b5e20; }
+
+/* waves - Surfline-like */
+.row-surf td { height: 34px; }
+.surf { display: inline-block; min-width: 46px; padding: 3px 6px; border-radius: 8px; background: var(--soft); font-weight: 800; font-size: 14.5px; }
+td.flat .surf { color: var(--muted); font-weight: 600; }
+td.good .surf { background: #d3f9d8; color: var(--good); }
+.pill { display: inline-flex; align-items: center; gap: 2px; padding: 1px 4px; border-radius: 6px; background: var(--soft); font-size: 13.5px; }
+.pill b { font-weight: 700; }
+.pill i { font-style: normal; color: var(--muted); font-size: 12px; }
+.pill .arrow.sw { width: 13px; height: 13px; }
+.row-swell td { height: 28px; }
+td.rain { color: #1c7ed6; font-weight: 600; }
+
+details.runs { margin-top: 10px; }
+.legend { margin-top: 10px; display: grid; gap: 6px; }
+.legend-scale { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.lg { display: inline-flex; align-items: center; gap: 4px; }
+.lg i { display: inline-block; width: 16px; height: 16px; border-radius: 3px; border: 1px solid rgba(0,0,0,.08); }
+details.runs ul { padding-inline-start: 18px; margin: 6px 0; }
+
+/* live page */
+.cam-link {
+  display: inline-flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--line);
+  border-radius: 12px; text-decoration: none; color: var(--ink); background: var(--soft);
+}
+.wam-icon { background: #1c7ed6 !important; font-size: 20px !important; }
+.buoy-icon { background: #e8590c !important; font-size: 18px !important; }
+.cam-icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 16px; }
+.widgets { display: grid; gap: 12px; }
+.widget { overflow-x: auto; }
+
+/* simple tables (live, health) */
+table.simple { border-collapse: collapse; font-size: 13px; }
+.simple th, .simple td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; background: var(--soft); }
+.badge.ok { background: #d3f9d8; color: var(--good); }
+.badge.error, .badge.degraded { background: #ffe3e3; color: var(--bad); }
+.badge.late, .badge.no_data { background: #fff4e6; color: #d9480f; }
+.badge.disabled, .badge.never_run { color: var(--muted); }
+.err { color: var(--bad); }
+
+@media (min-width: 900px) {
+  :root { --lbl-w: 140px; }
+  .fc td { min-width: 38px; }
+}
+/* phones: narrower hour columns so many more hours (days) fit on one screen; swipe to see the rest */
+@media (max-width: 760px) {
+  /* phone sizes copied from Windguru's phone table (owner): ~24 px columns, 24 px rows,
+     ~11 px values, small date/hour header, a narrow label column so ~12 time columns fit */
+  .fc td { min-width: 23px; height: 24px; font-size: 11px; }
+  .fc th.hd { min-width: 23px; font-size: 9px; line-height: 1.15; }
+  .fc th.hd .h-hr { font-size: 11px; }
+  .fc th.hd .h-wd, .fc th.hd .h-dm { font-size: 9px; }
+  .fc img.wx { width: 20px; height: 20px; }
+  :root { --lbl-w: 70px; }
+}
+
+/* own live chart (stations whose owner blocks the Windguru widget) */
+/* Windguru-style live station chart, drawn by us from the station's public data (owner, 2026-12-01) */
+.own-chart { padding: 0; position: relative; }
+/* visible focus (zoom) controls, pinned over the chart's top-left (oldest data) so they never hide the
+   latest readings; usable on phones where there is no mouse wheel (owner, 2026-12-02) */
+.oc-focus { position: absolute; top: 24px; left: 32px; display: flex; gap: 4px; z-index: 3; }
+.oc-zbtn { width: 27px; height: 24px; padding: 0; border: 1px solid #cdd6de; border-radius: 5px;
+  background: rgba(255, 255, 255, .9); color: #10212e; font-size: 16px; font-weight: 700; line-height: 1;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.oc-zbtn:hover { background: #fff; border-color: #1a73e8; }
+.oc-zbtn:active { transform: translateY(1px); }
+.oc-title { font-size: 13px; font-weight: 700; fill: #10212e; text-anchor: start; }
+.oc-time { font-size: 11px; fill: #8a97a3; text-anchor: end; }
+/* width tracks the container but caps at 1000px, like Windguru's wglive widget (w = min(1000, box width)) */
+/* user-select:none so dragging to pan doesn't highlight the numbers (owner) */
+.oc-svg { width: 100%; max-width: 1000px; height: auto; display: block; background: #fff;
+  user-select: none; -webkit-user-select: none; cursor: grab; }
+.oc-svg:active { cursor: grabbing; }
+.oc-night { fill: #000; opacity: .05; }
+.oc-grid { stroke: #e7edf2; stroke-width: 1; }
+.oc-tick { stroke: #eef2f5; stroke-width: 1; }
+.oc-day { stroke: #c7d0d8; stroke-width: 1.3; }
+.oc-ylab { font-size: 11px; fill: #8a97a3; text-anchor: start; }
+.oc-hour { font-size: 10px; fill: #8a97a3; text-anchor: middle; }
+.oc-date { font-size: 12px; font-weight: 700; fill: #333; }
+.oc-area { opacity: .92; }
+.oc-garea { opacity: .33; }   /* faint fill for the gust band (between the average and gust lines) */
+.oc-gust { fill: none; stroke: #5b6773; stroke-width: 1.8; stroke-dasharray: 3 2; stroke-linejoin: round; }
+.oc-wind { fill: none; stroke: #1d2733; stroke-width: 2.4; stroke-linejoin: round; }
+.oc-va { font-size: 10px; font-weight: 600; text-anchor: middle; fill: #4a5661; }
+.oc-vg { font-size: 10px; font-weight: 600; text-anchor: middle; fill: #7a8793; }
+.oc-arrow { fill: #1d2733; }
+.oc-axis { font-size: 11px; fill: #8a97a3; text-anchor: middle; }
+.oc-axis2 { font-size: 9px; fill: #8a97a3; text-anchor: middle; }
+.oc-cell { stroke: #fff; stroke-width: 1; }
+.oc-pill { fill: #fff; }
+.oc-cellv { font-size: 11px; font-weight: 700; text-anchor: middle; fill: #1d2733; }
+.oc-pbig { font-size: 20px; font-weight: 800; text-anchor: middle; fill: #10212e; }
+.oc-pval { font-size: 15px; font-weight: 600; text-anchor: middle; fill: #10212e; }
+/* two variants of the same chart: the desktop one (1000 units) and a phone one (560 units) that fits the
+   whole 24 h on a phone screen with NO sideways cut-off. Only one is shown at a time. */
+.own-chart.phone { display: none; }
+@media (max-width: 760px) {
+  .own-chart.desk { display: none; }
+  .own-chart.phone { display: block; }
+  /* phone version: the viewBox is narrower, so text is scaled up in chart units to stay readable */
+  .own-chart.phone .oc-title { font-size: 17px; }
+  .own-chart.phone .oc-time { font-size: 14px; }
+  .own-chart.phone .oc-hour { font-size: 12px; }
+  .own-chart.phone .oc-date { font-size: 13px; }
+  .own-chart.phone .oc-va, .own-chart.phone .oc-vg { font-size: 12px; }
+  .own-chart.phone .oc-ylab { font-size: 12px; }
+  .own-chart.phone .oc-axis, .own-chart.phone .oc-axis2 { font-size: 11px; }
+  .own-chart.phone .oc-cellv { font-size: 13px; }
+  .own-chart.phone .oc-pbig { font-size: 22px; }
+  .own-chart.phone .oc-pval { font-size: 15px; }
+  .own-chart .oc-svg { width: 100%; height: auto; }
+}
+
+/* header buttons: language + night mode */
+.hbtns { display: inline-flex; gap: 6px; }
+.hbtn {
+  display: inline-grid; place-items: center; min-width: 32px; height: 28px; padding: 0 9px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 12px;
+  font-weight: 700; text-decoration: none; cursor: pointer;
+}
+nav a.hbtn { color: var(--ink); }
+.lang-btn { display: inline-flex; align-items: center; gap: 5px; padding: 0 10px 0 5px; }
+[dir="rtl"] .lang-btn { padding: 0 5px 0 10px; }
+.flag { width: 16px; height: 16px; flex: 0 0 16px; display: block; }
+.hbtn .sun { display: none; }
+:root[data-theme="dark"] .hbtn .sun { display: inline; }
+:root[data-theme="dark"] .hbtn .moon { display: none; }
+
+/* night mode details */
+:root[data-theme="dark"] .fc td[style] { color: #1d2733; }              /* wind colours stay bright: dark text */
+:root[data-theme="dark"] .fc td.dark { color: #fff; }
+:root[data-theme="dark"] .fc td[style="background:#ffffff"],           /* calm (white) cells blend into the page */
+:root[data-theme="dark"] .kn[style="background:#ffffff"] { background: transparent !important; color: var(--ink); }
+:root[data-theme="dark"] .kn[style] { color: #1d2733; }
+:root[data-theme="dark"] .kn[style="background:#ffffff"] { color: var(--ink); }
+:root[data-theme="dark"] .hours-row th.now { color: #fff; }
+:root[data-theme="dark"] td.good .surf, :root[data-theme="dark"] .badge.ok { background: #1e3a26; }
+:root[data-theme="dark"] .badge.error, :root[data-theme="dark"] .badge.degraded { background: #4a1f22; }
+:root[data-theme="dark"] .badge.late, :root[data-theme="dark"] .badge.no_data,
+:root[data-theme="dark"] .live-card.warn { background: #3d2a14; border-color: #6b4515; color: #ffa94d; }
+:root[data-theme="dark"] td.rain { color: #74c0fc; }
+:root[data-theme="dark"] .lg i { border-color: rgba(255,255,255,.15); }
+:root[data-theme="dark"] .widget { background: #fff; border-radius: 8px; }  /* Windguru widgets are always light */
+/* the live chart keeps the SAME colours in both themes (a fixed light graphic, like Windguru's); only the section around it follows the night theme */
+:root[data-theme="dark"] .widget:has(.own-chart) { background: var(--card); }
+/* night mode: only the WHITE background of the chart turns dark; every colour in the chart stays as it is */
+:root[data-theme="dark"] .oc-svg { background: var(--card); }
+:root[data-theme="dark"] .oc-pill { fill: var(--card); }
+/* night mode: the chart's own colours stay as they are; a thin outline keeps the dark arrows and dark
+   text readable on the dark background (light outline for dark ink, dark outline for light text) */
+:root[data-theme="dark"] .oc-arrow { stroke: #e3e8ee; stroke-width: 1.2; stroke-linejoin: round; paint-order: stroke; }
+:root[data-theme="dark"] .oc-title, :root[data-theme="dark"] .oc-date { stroke: #e3e8ee; stroke-width: 2; stroke-linejoin: round; paint-order: stroke; }
+:root[data-theme="dark"] .oc-hour, :root[data-theme="dark"] .oc-va, :root[data-theme="dark"] .oc-vg,
+:root[data-theme="dark"] .oc-ylab, :root[data-theme="dark"] .oc-time, :root[data-theme="dark"] .oc-axis,
+:root[data-theme="dark"] .oc-axis2 { stroke: #161d24; stroke-width: 2.2; stroke-linejoin: round; paint-order: stroke; }   /* the day-label box is a white background too */
+.oc-parrow { fill: #1d2733; }
+
+/* Hebrew (RTL): everything flows right to left, the forecast table too (labels on the right, time right -> left) */
+[dir="rtl"] .sec-title th { letter-spacing: 0; }
+
+/* wave colours (same idea as the wind): the cell carries the colour, pills become transparent */
+.fc td.wv .surf, .fc td.wv .pill { background: transparent; }
+.fc td.wv .pill i { color: rgba(29,39,51,.7); }
+.fc td.wv .arrow { fill: #1d2733; }
+.fc td.wv.dark, .fc td.wv.dark .pill i { color: #fff; }
+.fc td.wv.dark .arrow { fill: #fff; }
+.fc td.good .surf { box-shadow: inset 0 0 0 2px var(--good); }   /* surf criteria met: green ring */
+.fc td.wv.good .surf { background: rgba(255,255,255,.55); color: #1b5e20; }
+.lg .wv-sw { margin-inline-start: 4px; }
+:root[data-theme="dark"] .fc td.wv .pill i { color: rgba(29,39,51,.7); }
+:root[data-theme="dark"] .fc td.wv.dark .pill i { color: #fff; }
+#theme-toggle svg { width: 15px; height: 15px; fill: var(--ink); stroke: var(--ink); }
+#theme-toggle .moon { stroke: none; }
+
+/* ===== Windguru-like model blocks (2026-11-28) ===== */
+/* gap between blocks: page background, no lines */
+.fc tr.gap td { height: 12px; padding: 0; background: var(--bg) !important; border: none !important; box-shadow: none !important; }
+.fc tr.gap.sec-gap td { height: 18px; }
+body:not(.show-extra) tr.gap.blend-base { display: none; }   /* base blend is the first visible block */
+body.show-extra tr.gap.blend-base { display: none; }
+/* header bar of each model (and of the waves / weather sections): name + source + run, dates per column */
+.fc tr.model-head > th, .fc tr.sec-title.with-dates > th { border-top: 2px solid var(--daydiv); }
+.fc tr.model-head > th.lbl, .fc tr.sec-title > th.lbl { background: var(--soft); vertical-align: middle; padding: 4px 8px; line-height: 1.2; }
+.fc tr.model-head th.hd, .fc tr.sec-title th.hd { background: var(--soft); border-bottom: 1px solid var(--line); }
+.fc th.hd { font-size: 11px; line-height: 1.25; color: var(--muted); padding: 3px 0 4px; font-weight: 500; }
+.fc th.hd > span { display: block; }
+.fc th.hd .h-wd { font-weight: 700; color: var(--ink); }
+.fc th.hd .h-hr { font-weight: 700; color: var(--ink); font-size: 12px; }
+.fc th.hd.dayalt { background: var(--dayalt); }
+.fc th.hd.now { background: var(--now) !important; color: #fff; }
+.fc th.hd.now .h-wd, .fc th.hd.now .h-hr { color: #fff; }
+.mh-name { display: block; font-size: 13px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mh-sub { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sec-name { display: block; }
+tr.model-head.extra .mh-name { color: var(--ink); }
+/* the section title of WIND sits directly above the first model bar */
+.fc tr.sec-title:not(.with-dates) > th, .fc tr.sec-title:not(.with-dates) > td { border-top: none; background: transparent; }
+.fc tr.sec-title:not(.with-dates) > th.lbl { padding-top: 6px; }
+.fc tr.sec-title.with-dates + tr > th, .fc tr.sec-title.with-dates + tr > td { border-top: none; }
+.fc tr.model-head + tr > th, .fc tr.model-head + tr > td { border-top: none; }
+
+/* date cells inside the WAVES / WEATHER bars: not styled like the section title */
+.fc tr.sec-title th.hd { text-transform: none; letter-spacing: 0; text-align: center; padding: 3px 0 4px;
+  font-size: 11px; font-weight: 500; color: var(--muted); }
+.fc tr.sec-title th.hd.now { color: #fff; }
+
+/* collapsible sections: small arrow next to WIND / WAVES / WEATHER */
+.sec-head { cursor: pointer; user-select: none; }
+.sec-head .sec-name { display: inline; }
+.sec-toggle {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; margin-inline-end: 4px; padding: 0;
+  border: none; border-radius: 4px; background: transparent; cursor: pointer; vertical-align: -3px;
+}
+.sec-toggle:hover { background: var(--line); }
+.sec-toggle svg { width: 10px; height: 10px; fill: none; stroke: var(--accent); stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
+tbody.sec.collapsed .sec-toggle svg { transform: rotate(-90deg); }
+[dir="rtl"] tbody.sec.collapsed .sec-toggle svg { transform: rotate(90deg); }
+tbody.sec.collapsed tr:not(.sec-title):not(.gap) { display: none !important; }
+tbody.sec.collapsed .sec-head .mh-sub { display: none; }
+
+/* prominent section titles (WIND / WAVES / WEATHER) */
+:root { --sec-tint: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+.fc tr.sec-title > th.lbl { box-shadow: inset 4px 0 0 var(--accent); }
+.fc tr.sec-title .sec-name { font-size: 15px; font-weight: 900; letter-spacing: .05em; color: var(--accent); }
+.fc tr.sec-title:not(.with-dates) > th, .fc tr.sec-title:not(.with-dates) > td { background: var(--sec-tint); height: 34px; }
+.fc tr.sec-title.with-dates > th.lbl { background: var(--sec-tint); }
+.sec-toggle svg { width: 12px; height: 12px; stroke-width: 2.2; }
+.sec-toggle { width: 22px; height: 22px; }
+tbody.sec.collapsed tr.gap:not(.sec-gap) { display: none !important; }
+[dir="rtl"] .fc tr.sec-title > th.lbl { box-shadow: inset -4px 0 0 var(--accent); }
+
+/* weather icons (Meteocons) */
+.row-icon td { height: 40px; }
+.fc img.wx { width: 34px; height: 34px; display: block; margin: 0 auto; }
+
+/* no orange "now" highlight: the current column looks like the rest of its day (owner, 2026-11-28) */
+.fc th.hd.now { background: var(--soft) !important; color: var(--muted); }
+.fc th.hd.now.dayalt { background: var(--dayalt) !important; }
+.fc th.hd.now .h-wd, .fc th.hd.now .h-hr { color: var(--ink); }
+.fc tr.sec-title th.hd.now { color: var(--muted); }
+.fc td.now { box-shadow: none; }
+
+/* collapsed WAVES / WEATHER: no date bar, just the title strip (like WIND) */
+.fc tr.sec-title td.fill { display: none; }
+tbody.sec.collapsed tr.sec-title th.hd { display: none; }
+tbody.sec.collapsed tr.sec-title td.fill { display: table-cell; background: var(--sec-tint); height: 34px; }
+tbody.sec.collapsed tr.sec-title.with-dates > th { border-top: none; }
+table.fc { min-width: 100%; }
+.fc th.lbl { width: var(--lbl-w); }
+tbody.sec.collapsed tr.sec-title > td { background: var(--sec-tint) !important; border-top: none !important; }
+.fc img.wx { width: 40px; height: 40px; }
+.row-icon td { height: 44px; }
+
+/* after a model's (or row's) last value: nothing - page background, no shading, no dividers */
+.fc td.off, .fc th.hd.off { background: var(--bg) !important; border-inline-start-color: transparent !important;
+  border-top-color: transparent !important; border-bottom-color: transparent !important; box-shadow: none !important; }
+
+/* numbers inside a cell keep their order in Hebrew too ("0.3 4s ->") */
+.fc .pill, .fc .surf, .fc td { unicode-bidi: plaintext; }
+.fc .pill { direction: ltr; }
+.fc th.hd .h-dm { direction: ltr; unicode-bidi: isolate; }   /* "3." not ".3" in Hebrew */
+
+/* drag to scroll like Windguru: no scroll bar; mouse = click and drag, touch = swipe */
+.table-wrap { scrollbar-width: none; cursor: grab; }
+.table-wrap::-webkit-scrollbar { display: none; }
+.table-wrap.dragging { cursor: grabbing; user-select: none; }
+.table-wrap.dragging * { cursor: grabbing !important; }
+
+/* section date bar (Waves / Weather): dates only above columns with data; extra-model dates only with "More models" */
+body:not(.show-extra) .fc th.hd.xdate { background: var(--bg) !important; border-color: transparent !important; box-shadow: none !important; }
+body:not(.show-extra) .fc th.hd.xdate > span { visibility: hidden; }
+/* columns beyond the ECMWF horizon (GFS's extra days): collapse them until "More models" is on (owner) */
+body:not(.show-extra) .fc .xcol { display: none; }
+
+/* quick links in the header bar: coloured pills with text names (owner, 2026-12-01) */
+.hlinks { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-inline-end: 6px; }
+nav a.hlink {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 30px; padding: 0 12px;
+  border-radius: 15px; color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0,0,0,.2);
+}
+nav a.hlink::after { content: "↗"; font-size: 11px; opacity: .85; }   /* opens another site */
+[dir="rtl"] nav a.hlink::after { content: "↖"; }
+nav a.hlink:hover { filter: brightness(1.1); }
+nav a.hl-cam { background: #0b7285; }
+nav a.hl-wam { background: #1c7ed6; }
+nav a.hl-buoy { background: #e8590c; }
+@media (max-width: 760px) {           /* phones: the three buttons get their own full-width row */
+  .top { flex-wrap: wrap; }
+  nav { flex: 1 1 100%; justify-content: space-between; }
+  .hlinks { flex: 1 1 100%; order: 9; margin: 4px 0 0; flex-wrap: nowrap; }
+  nav a.hlink { flex: 1 1 0; padding: 0 6px; font-size: 13px; }
+}
+
+/* label column: darker, uniform and readable in every model block (owner, 2026-11-28) */
+:root { --ink2: #3f4b58; }
+:root[data-theme="dark"] { --ink2: #c3ccd5; }
+.fc th.lbl, tr.sub th.lbl, tr.extra th.lbl, tr.model-head.extra th.lbl { font-size: 13px; font-weight: 600; color: var(--ink); }
+tr.sub th.lbl { padding-inline-start: 16px; }
+.fc .src, .mh-sub { font-size: 12px; font-weight: 500; color: var(--ink2); }
+.mh-name, tr.model-head.extra .mh-name { font-size: 14px; font-weight: 800; color: var(--ink); }
+/* long labels wrap to a second line instead of being cut with "..." */
+.fc th.lbl, .mh-sub { white-space: normal; text-overflow: clip; line-height: 1.25; }
+.fc tbody th.lbl { padding-top: 2px; padding-bottom: 2px; }
+
+/* continuous black lines: the thin separators between rows are drawn as inset shadows (inside the cell) instead of
+   bottom borders, so they no longer cut the vertical day dividers at every row (owner, 2026-11-28) */
+.fc td { border-bottom: 0; box-shadow: inset 0 -1px 0 var(--bg); }
+.fc td.now { box-shadow: inset 0 -1px 0 var(--bg); }
+.fc tr.model-head th.hd, .fc tr.sec-title th.hd { border-bottom: 0; box-shadow: inset 0 -1px 0 var(--line); }
+
+/* every block (model block, Waves, Weather) is wrapped in a closed black frame (owner, 2026-11-28):
+   top = heading border (above), start = label column, end = the block's last column, bottom = its last row */
+.fc tbody th.lbl { border-inline-start: 2px solid var(--daydiv); }
+.fc td.bend, .fc th.hd.bend { border-inline-end: 2px solid var(--daydiv); }
+.fc tr.blast > th.lbl, .fc tr.blast > td:not(.off) { border-bottom: 2px solid var(--daydiv); }
+.fc tbody.sec.collapsed tr.sec-title > th, .fc tbody.sec.collapsed tr.sec-title > td { border-bottom: 2px solid var(--daydiv); }
+/* label | data seam: one black line owned by the first data column, so the frame's bottom line has no break */
+.fc tbody th.lbl { border-inline-end: 0; }
+.fc tbody tr:not(.sec-title) > th.lbl + td, .fc tbody tr > th.lbl + th.hd { border-inline-start: 2px solid var(--daydiv); }
+/* the first block under the WIND title gets its top line too (closed frame) */
+body:not(.show-extra) .fc tr.model-head.blend-base > * { border-top: 2px solid var(--daydiv); }
+
+/* Legend: a plain block on wide screens; on phones a collapsed "Legend" toggle */
+.legend > summary { display: none; }
+@media (max-width: 760px) {
+  .legend > summary { display: list-item; cursor: pointer; font-weight: 700; color: var(--ink2); }
+  .legend:not([open]) { gap: 0; }
+}
+
+/* phones: label column text sized like Windguru's phone table (placed last so it wins over the general label rules) */
+@media (max-width: 760px) {
+  .fc th.lbl, tr.sub th.lbl, tr.extra th.lbl, tr.model-head.extra th.lbl { font-size: 11px; }
+  .fc .src, .mh-sub { font-size: 9px; }
+}
+/* "+ More models" sits in the narrow label column on phones: let it overflow into the empty cell next to it
+   (no wrapping, no clipping) instead of changing the column width of the whole table */
+.fc tr.more-row > th.lbl { overflow: visible; }
+.more-btn { white-space: nowrap; position: relative; z-index: 2; }
+/* phones only: compact model headers like Windguru: the name (wrapped, not cut) and one run line;
+   the source line is hidden on phones (the desktop keeps it) */
+@media (max-width: 760px) {
+  .mh-name { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.15; }
+  .mh-src { display: none; }
+}
+/* model header bar (Windguru layout): desktop keeps the name in the label column; phones show a full-width bar
+   with the name + run above the date columns, and the label cell of the date row stays empty */
+.mh-bar { display: none; }
+@media (max-width: 760px) {
+  .mh-bar { display: table-row; }
+  .mh-bar th { text-align: start; padding: 5px 8px 4px; background: var(--soft); border-top: 2px solid var(--daydiv); font-weight: 400; }
+  .mh-bar .mh-name { display: inline-block; position: sticky; inset-inline-start: 8px; font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .mh-bar .mh-run { display: inline; margin-inline-start: 8px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  tr.model-head > th.lbl > * { display: none; }
+}
+/* phones: wave cells shrink like Windguru's narrow columns (they set the width of every column in the table) */
+@media (max-width: 760px) {
+  .fc td .surf { min-width: 0; font-size: 9px; padding: 2px 0; letter-spacing: -0.2px; }
+  .fc td .pill { font-size: 10px; padding: 0 1px; gap: 0; }
+  .fc td .pill i { display: none; }   /* period (5s) hidden on phones: narrow columns show the numbers only, like Windguru */
+  .fc td .pill .arrow { width: 8px; height: 8px; }
+}
+/* phones: weather icons at Windguru's narrow size (a later general rule sets them to 40 px and would win otherwise) */
+@media (max-width: 760px) {
+  .fc img.wx { width: 20px; height: 20px; }
+}
+/* phones (v2): readable wave values, section titles that fit the label column, no run line */
+@media (max-width: 760px) {
+  .fc td .surf { font-size: 14px; font-weight: 700; letter-spacing: 0; padding: 2px 0; white-space: normal; line-height: 1.05; min-width: 34px; display: flex; flex-direction: column-reverse; align-items: center; }
+  .fc td .surf .dash { display: none; }   /* phones: high value on top, low below */
+  .fc td .pill { font-size: 13px; }
+  .fc tr.sec-title .sec-name { font-size: 12px; letter-spacing: .02em; white-space: normal; line-height: 1.15; }
+  .mh-run, .mh-bar .mh-run { display: none; }   /* owner: no run line (run date) on phones */
+}

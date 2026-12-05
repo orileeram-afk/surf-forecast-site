@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Health · Caesarea</title>
+  <link rel="alternate" id="alt-lang" hreflang="he" href="health-he.html">
+  <script>
+    // night mode before first paint (no white flash): saved choice, else the device setting
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      // remembered language: jump to the other version if this is not the chosen one
+      var l = localStorage.getItem("lang");
+      if (l && l !== document.documentElement.lang) location.replace(document.getElementById("alt-lang").href);
+    })();
+  </script>
+  <link rel="stylesheet" href="static/style.css?v=11a83d6aea">
+  <!-- installable as an app on the home screen (Android + iPhone); relative paths work on the server and on GitHub Pages -->
+  <link rel="manifest" href="static/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="static/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="static/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b2530">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ori&#39;s forecast">
+  <script>
+    // offline support: the app shell and the last forecast stay readable without signal (beach!)
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  </script>
+</head>
+<body>
+
+
+  <header class="top">
+    <div class="brand">Surf &amp; Wing</div>
+    <nav><span class="hlinks">
+        <a class="hlink hl-cam" href="https://gosurf.co.il/cameras/maagan-michael" target="_blank" rel="noopener"
+           title="Maagan Michael · opens gosurf.co.il">Maagan Michael camera</a>
+        <a class="hlink hl-wam" href="https://isramar.ocean.org.il/isramar2009/wave_model/default.aspx?model=wam" target="_blank" rel="noopener"
+           title="WAM model · opens isramar.ocean.org.il">Wave map</a>
+        <a class="hlink hl-buoy" href="https://med-lter.haifa.ac.il/sdot-yam-float-overview/" target="_blank" rel="noopener"
+           title="Measured waves &amp; wind · opens Univ. of Haifa">Buoy</a>
+      </span>
+      <a href="index.html" class="">Forecast</a>
+      <a href="live.html" class="">Live</a>
+      <a href="health.html" class="on">Health</a>
+      <span class="hbtns"><a class="hbtn lang-btn" href="health-he.html" id="lang-switch" data-lang="he" hreflang="he"
+           title="החלפה לעברית"><svg class="flag" viewBox="0 0 20 20" aria-hidden="true"><clipPath id="fc-il"><circle cx="10" cy="10" r="10"/></clipPath>
+            <g clip-path="url(#fc-il)"><rect width="20" height="20" fill="#fff"/>
+              <rect y="2.6" width="20" height="2.4" fill="#0038b8"/><rect y="15" width="20" height="2.4" fill="#0038b8"/>
+              <path d="M10 6.3 L13.2 11.85 L6.8 11.85 Z M10 13.7 L13.2 8.15 L6.8 8.15 Z" fill="none" stroke="#0038b8" stroke-width=".9" stroke-linejoin="round"/>
+            </g><circle cx="10" cy="10" r="9.6" fill="none" stroke="rgba(0,0,0,.15)" stroke-width=".8"/></svg><span>עברית</span></a>
+        <button type="button" class="hbtn" id="theme-toggle" title="Dark / light"
+                aria-label="Dark / light"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 13.8A6.5 6.5 0 0 1 7.2 4.1a6.5 6.5 0 1 0 8.7 8.7 6.4 6.4 0 0 1-2.4 1z"/></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><g stroke-width="1.7" stroke-linecap="round"><path d="M10 1.8v2.3M10 15.9v2.3M1.8 10h2.3M15.9 10h2.3M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6"/></g></svg></button>
+      </span>
+    </nav>
+  </header>
+  <main>
+<h2>Source health <span class="badge ok">ok</span></h2>
+<div class="table-wrap">
+<table class="simple">
+  <tr><th>Source</th><th>State</th><th>Every</th><th>Last success</th>
+    <th>Last attempt</th><th>24 h</th><th>Note / last error</th></tr>
+  
+  <tr>
+    <td dir="ltr">ecmwf_open_meteo</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-05T19:55:46+00:00</td>
+    <td class="small" dir="ltr">2026-12-05T19:55:46+00:00</td>
+    <td class="small">2 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">gfs_open_meteo</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>180 min</td>
+    <td class="small" dir="ltr">2026-12-05T20:56:06+00:00</td>
+    <td class="small" dir="ltr">2026-12-05T20:56:06+00:00</td>
+    <td class="small">2 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">windguru_wrf</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-05T19:56:36+00:00</td>
+    <td class="small" dir="ltr">2026-12-05T19:56:26+00:00</td>
+    <td class="small">2 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">isramar_wam</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-05T19:56:46+00:00</td>
+    <td class="small" dir="ltr">2026-12-05T19:56:46+00:00</td>
+    <td class="small">2 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">open_meteo_marine</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-05T19:57:06+00:00</td>
+    <td class="small" dir="ltr">2026-12-05T19:57:06+00:00</td>
+    <td class="small">2 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">haifa_buoy</td>
+    <td><span class="badge disabled">disabled</span></td>
+    <td></td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small"></td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">windguru_stations</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>10 min</td>
+    <td class="small" dir="ltr">2026-12-05T21:41:11+00:00</td>
+    <td class="small" dir="ltr">2026-12-05T21:40:58+00:00</td>
+    <td class="small">23 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">surfline</td>
+    <td><span class="badge disabled">disabled</span></td>
+    <td></td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small"></td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+</table>
+</div>
+<p class="muted small">Times are UTC. &#34;late&#34; = no success for 2.5× the interval (is the scheduler running?).</p>
+</main>
+  <footer class="muted">
+    Wind: Windguru WRF · ECMWF / Open-Meteo (CC-BY 4.0) · Waves: ISRAMAR (IOLR), Open-Meteo Marine (CC-BY 4.0)
+    · Live: Windguru, Univ. of Haifa · Private, non-commercial · v0.1.0
+  <div>Published 2026-12-05 21:43 UTC</div></footer>
+  <script src="static/app.js?v=11a83d6aea"></script>
+</body>
+</html>
