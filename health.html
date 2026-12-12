@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Health · Caesarea</title>
+  <link rel="alternate" id="alt-lang" hreflang="he" href="health-he.html">
+  <script>
+    // night mode before first paint (no white flash): saved choice, else the device setting
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      // remembered language: jump to the other version if this is not the chosen one
+      var l = localStorage.getItem("lang");
+      if (l && l !== document.documentElement.lang) location.replace(document.getElementById("alt-lang").href);
+    })();
+  </script>
+  <link rel="stylesheet" href="static/style.css?v=0f8d48c52c">
+  <!-- installable as an app on the home screen (Android + iPhone); relative paths work on the server and on GitHub Pages -->
+  <link rel="manifest" href="static/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="static/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="static/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#e3f1fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121b24" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ori&#39;s forecast">
+  <script>
+    // offline support: the app shell and the last forecast stay readable without signal (beach!)
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  </script>
+</head>
+<body>
+
+
+  <header class="top"><a class="brand" href="index.html">
+      <img class="brand-logo" src="static/brand/ori-logo.png" alt="" width="51" height="80">
+      <span class="brand-txt">
+        <span class="brand-name">Ori&#39;s Forecast</span>
+      </span>
+    </a>
+    <nav><span class="hlinks">
+        <a class="hlink hl-fg" href="https://wind.co.il/%D7%9E%D7%96%D7%92-%D7%90%D7%95%D7%99%D7%A8/%D7%A9%D7%99%D7%93%D7%95%D7%A8-%D7%97%D7%99/" target="_blank" rel="noopener"
+           title="In collaboration with Freegull · Freegull camera · opens wind.co.il"><img src="static/credits/freegull.png" alt="Freegull">Camera</a>
+        <a class="hlink hl-cam" href="https://gosurf.co.il/cameras/maagan-michael" target="_blank" rel="noopener"
+           title="Maagan Michael · opens gosurf.co.il">Maagan Michael camera</a>
+        <a class="hlink hl-wam" href="https://isramar.ocean.org.il/isramar2009/wave_model/default.aspx?model=wam" target="_blank" rel="noopener"
+           title="WAM model · opens isramar.ocean.org.il">Wave map</a>
+        <a class="hlink hl-buoy" href="https://med-lter.haifa.ac.il/sdot-yam-float-overview/" target="_blank" rel="noopener"
+           title="Measured waves &amp; wind · opens Univ. of Haifa">Buoy</a>
+      </span>
+      <a href="index.html" class="">Forecast</a>
+      <a href="live.html" class="">Live</a>
+      <a href="health.html" class="on">Health</a>
+      <span class="hbtns"><a class="hbtn lang-btn" href="health-he.html" id="lang-switch" data-lang="he" hreflang="he"
+           title="החלפה לעברית"><svg class="flag" viewBox="0 0 20 20" aria-hidden="true"><clipPath id="fc-il"><circle cx="10" cy="10" r="10"/></clipPath>
+            <g clip-path="url(#fc-il)"><rect width="20" height="20" fill="#fff"/>
+              <rect y="2.6" width="20" height="2.4" fill="#0038b8"/><rect y="15" width="20" height="2.4" fill="#0038b8"/>
+              <path d="M10 6.3 L13.2 11.85 L6.8 11.85 Z M10 13.7 L13.2 8.15 L6.8 8.15 Z" fill="none" stroke="#0038b8" stroke-width=".9" stroke-linejoin="round"/>
+            </g><circle cx="10" cy="10" r="9.6" fill="none" stroke="rgba(0,0,0,.15)" stroke-width=".8"/></svg><span>עברית</span></a>
+        <button type="button" class="hbtn" id="theme-toggle" title="Dark / light"
+                aria-label="Dark / light"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 13.8A6.5 6.5 0 0 1 7.2 4.1a6.5 6.5 0 1 0 8.7 8.7 6.4 6.4 0 0 1-2.4 1z"/></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><g stroke-width="1.7" stroke-linecap="round"><path d="M10 1.8v2.3M10 15.9v2.3M1.8 10h2.3M15.9 10h2.3M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6"/></g></svg></button>
+      </span>
+    </nav>
+  </header>
+  <main>
+<h2>Source health <span class="badge ok">ok</span></h2>
+<div class="table-wrap">
+<table class="simple">
+  <tr><th>Source</th><th>State</th><th>Every</th><th>Last success</th>
+    <th>Last attempt</th><th>24 h</th><th>Note / last error</th></tr>
+  
+  <tr>
+    <td dir="ltr">ecmwf_open_meteo</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-12T17:55:46+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T17:55:46+00:00</td>
+    <td class="small">12 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">gfs_open_meteo</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>180 min</td>
+    <td class="small" dir="ltr">2026-12-12T15:58:07+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T15:58:07+00:00</td>
+    <td class="small">8 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">windguru_wrf</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-12T17:56:36+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T17:56:26+00:00</td>
+    <td class="small">12 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">ecmwf_hadera</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-12T17:38:12+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T17:38:12+00:00</td>
+    <td class="small">12 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">gfs_hadera</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>180 min</td>
+    <td class="small" dir="ltr">2026-12-12T18:35:06+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T18:35:06+00:00</td>
+    <td class="small">8 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">ecmwf_maagan_michael</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-12T17:38:32+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T17:38:32+00:00</td>
+    <td class="small">12 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">gfs_maagan_michael</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>180 min</td>
+    <td class="small" dir="ltr">2026-12-12T18:35:46+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T18:35:46+00:00</td>
+    <td class="small">8 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">ecmwf_sd_foilers</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-12T17:38:52+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T17:38:52+00:00</td>
+    <td class="small">12 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">gfs_sd_foilers</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>180 min</td>
+    <td class="small" dir="ltr">2026-12-12T18:36:27+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T18:36:26+00:00</td>
+    <td class="small">8 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">windguru_wrf_hadera</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-12T17:39:20+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T17:39:12+00:00</td>
+    <td class="small">12 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">windguru_wrf_maagan_michael</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-12T17:39:37+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T17:39:32+00:00</td>
+    <td class="small">12 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">ecmwf_bat_galim</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-12T16:58:08+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T16:58:08+00:00</td>
+    <td class="small">12 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">gfs_bat_galim</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>180 min</td>
+    <td class="small" dir="ltr">2026-12-12T18:37:46+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T18:37:46+00:00</td>
+    <td class="small">8 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">windguru_wrf_bat_galim</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-12T17:45:28+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T17:45:16+00:00</td>
+    <td class="small">12 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">windguru_wrf_sd_foilers</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-12T17:39:56+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T17:39:52+00:00</td>
+    <td class="small">12 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">isramar_wam</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-12T17:56:46+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T17:56:46+00:00</td>
+    <td class="small">12 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">open_meteo_marine</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>120 min</td>
+    <td class="small" dir="ltr">2026-12-12T17:57:06+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T17:57:06+00:00</td>
+    <td class="small">12 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">haifa_buoy</td>
+    <td><span class="badge disabled">disabled</span></td>
+    <td></td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small"></td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">windguru_stations</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>10 min</td>
+    <td class="small" dir="ltr">2026-12-12T18:37:15+00:00</td>
+    <td class="small" dir="ltr">2026-12-12T18:36:58+00:00</td>
+    <td class="small">144 runs, 0 failed</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td dir="ltr">surfline</td>
+    <td><span class="badge disabled">disabled</span></td>
+    <td></td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small"></td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+</table>
+</div>
+<p class="muted small">Times are UTC. &#34;late&#34; = no success for 2.5× the interval (is the scheduler running?).</p>
+
+<h2>Station data quality</h2>
+<div class="table-wrap">
+<table class="simple">
+  <tr><th>Station</th><th>State</th><th>Readings 24 h</th><th>Every</th>
+    <th>Coverage</th><th>Last reading</th><th>Suspect values</th></tr>
+  
+  <tr>
+    <td>Bat Galim</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>346</td>
+    <td>4.0 min</td>
+    <td>97%</td>
+    <td class="small" dir="ltr">2026-12-12T18:36:00+00:00</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td>Hadera Port (IMS)</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>263</td>
+    <td>4.0 min</td>
+    <td>74%</td>
+    <td class="small" dir="ltr">2026-12-12T18:36:00+00:00</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td>Maagan Michael</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>358</td>
+    <td>4.0 min</td>
+    <td>100%</td>
+    <td class="small" dir="ltr">2026-12-12T18:36:00+00:00</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td>SD Foilers Sdot Yam</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>358</td>
+    <td>4.0 min</td>
+    <td>100%</td>
+    <td class="small" dir="ltr">2026-12-12T18:36:00+00:00</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+  <tr>
+    <td>Sdot Yam</td>
+    <td><span class="badge ok">ok</span></td>
+    <td>358</td>
+    <td>4.0 min</td>
+    <td>100%</td>
+    <td class="small" dir="ltr">2026-12-12T18:36:00+00:00</td>
+    <td class="small" dir="ltr"></td>
+  </tr>
+  
+</table>
+</div>
+<p class="muted small">Automatic checks of the measured readings: out of range, spikes, frozen sensor (same value for hours), stuck wind vane, 0 kn while the other stations blow. Suspect values are left out of the verification and the wind model.</p>
+
+<h2>Climate context</h2>
+
+<p>Season <b dir="ltr">2026-27</b>:
+  <b>El Niño (very strong)</b>
+  <span class="small" dir="ltr"> · ONI +2.73 (2026-10) · Niño-3.4 +3.20 (2026-11) · NAO +0.19 (2026-11)</span></p>
+<p class="small"><b>Unusual season:</b> Very strong, near-record El Niño (ONI SON 2026 +2.73 C; Niño-3.4 Oct +3.25 / Nov +3.20 C; NOAA El Niño Advisory, strong to very strong expected through JFM 2027). Owner&#39;s note 2026-12-06: our first measured season is an anomalous year; do not treat it as normal climatology.</p>
+<p class="muted small">Every training row stores its season and the ENSO / NAO state, so unusual years stay recognisable in the history. The indices become model inputs only after two seasons of data.</p>
+
+<h2>Wind model (learning per station)</h2>
+
+<div class="table-wrap">
+<table class="simple">
+  <tr><th>Station</th><th>State</th><th>Data</th><th>Best raw model</th>
+    <th>Our model</th><th>Improvement</th><th>Rideable hours caught</th>
+    <th>Direction error</th><th>Main inputs</th></tr>
+  
+  
+  <tr>
+    <td>Bat Galim</td>
+    <td><span class="badge ok">trained</span></td>
+    <td class="small">1236 hours · 5.6 days</td>
+    <td class="small" dir="ltr">wg_ifshres9km 3.6 kn</td>
+    <td class="small" dir="ltr">ridge 2.6 kn</td>
+    <td><b class="good">+29%</b></td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small" dir="ltr">32° → 67°</td>
+    <td class="small" dir="ltr">stab_925_2m, wg_ifshres9km_wind, wg_ifshres9km_u</td>
+  </tr>
+  
+  
+  <tr>
+    <td>Hadera Port (IMS)</td>
+    <td><span class="badge ok">trained</span></td>
+    <td class="small">1236 hours · 5.6 days</td>
+    <td class="small" dir="ltr">ens_mean 1.4 kn</td>
+    <td class="small" dir="ltr">gbm 2.9 kn</td>
+    <td><b class="err">-107%</b></td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small" dir="ltr">20° → 34°</td>
+    <td class="small" dir="ltr">wg_ifshres9km_u, hod_sin, pmsl</td>
+  </tr>
+  
+  
+  <tr>
+    <td>Maagan Michael</td>
+    <td><span class="badge ok">trained</span></td>
+    <td class="small">1236 hours · 5.6 days</td>
+    <td class="small" dir="ltr">wg_ifshres9km 1.6 kn</td>
+    <td class="small" dir="ltr">gbm 2.4 kn</td>
+    <td><b class="err">-45%</b></td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small" dir="ltr">14° → 22°</td>
+    <td class="small" dir="ltr">hod_cos, wg_ifshres9km_gust, hod_sin</td>
+  </tr>
+  
+  
+  <tr>
+    <td>SD Foilers Sdot Yam</td>
+    <td><span class="badge ok">trained</span></td>
+    <td class="small">1236 hours · 5.6 days</td>
+    <td class="small" dir="ltr">wg_ifshres9km 4.6 kn</td>
+    <td class="small" dir="ltr">ridge 4.4 kn</td>
+    <td><b class="good">+3%</b></td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small" dir="ltr">14° → 6°</td>
+    <td class="small" dir="ltr">wg_ifshres9km_u, ecmwf_wind, hod_cos</td>
+  </tr>
+  
+  
+  <tr>
+    <td>Sdot Yam</td>
+    <td><span class="badge ok">trained</span></td>
+    <td class="small">1208 hours · 5.6 days</td>
+    <td class="small" dir="ltr">wg_iconwg12km 0.8 kn</td>
+    <td class="small" dir="ltr">gbm 2.4 kn</td>
+    <td><b class="err">-192%</b></td>
+    <td class="small" dir="ltr">–</td>
+    <td class="small" dir="ltr">34° → 50°</td>
+    <td class="small" dir="ltr">hod_sin, t2m, wind925</td>
+  </tr>
+  
+</table>
+</div>
+<p class="muted small">Retrained every day. Scores are on the newest hours the model has never seen (MAE = average error in knots). &#34;collecting&#34; = not enough history yet: only the raw models&#39; errors are shown.</p>
+
+</main>
+  
+  <div class="credits">
+    
+    <a class="credit" href="https://wind.co.il/" target="_blank" rel="noopener" title="Freegull Sea Sports">
+      <img src="static/credits/freegull.png" alt="Freegull Sea Sports" loading="lazy">
+      <span>In collaboration with Freegull Sea Sports, Caesarea</span>
+    </a>
+    
+  </div>
+  
+  <div class="sign">
+    <img src="static/brand/ori-logo.png" alt="" width="51" height="80" loading="lazy">
+    <div><b>Ori&#39;s Forecast</b></div>
+  </div>
+  <footer class="muted">
+    Wind: Windguru WRF · ECMWF / Open-Meteo (CC-BY 4.0) · Waves: ISRAMAR (IOLR), Open-Meteo Marine (CC-BY 4.0)
+    · Live: Windguru, Univ. of Haifa · Private, non-commercial · v0.1.0
+  <div>Published 2026-12-12 18:45 UTC</div></footer>
+  <script src="static/app.js?v=0f8d48c52c"></script>
+</body>
+</html>
